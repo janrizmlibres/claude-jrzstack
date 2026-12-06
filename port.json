@@ -228,6 +228,11 @@
       "path": "jrzstack/skills/savvy-mode/playbooks/hand-off.md",
       "kind": "port-only",
       "why": "the Hand-off playbook: on an explicit request only, pushes the input, starts a cloud lead with `claude --permission-mode auto --cloud` and a fixed brief whose first check ends a bundled session with no GitHub remote, then prints the link and ends, or says why once and stays local"
+    },
+    {
+      "path": "jrzstack/skills/property-tests/SKILL.md",
+      "kind": "port-only",
+      "why": "property tests for code that promises a rule and differential tests for behaviour-preserving refactors, each proven able to fail by a planted bug; the kitchen copies it into repos beside no-comments"
     }
   ]
 }

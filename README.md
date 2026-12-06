@@ -212,7 +212,8 @@ In cloud, your user-level `CLAUDE.md` isn't there: rules come from the request a
 - **Cloud is a second surface.** Upstream sends big fan-outs to Cursor cloud agents; the port sends
   the same ones to Claude Code cloud sessions under Auto, and a whole run can start in cloud.
 - **Added by the port:** the cloud setup line, the per-turn reminder hook, recovery after context
-  compaction, the machine lock on heavy commands, and the hand-off playbook.
+  compaction, the machine lock on heavy commands, the hand-off playbook, and the property-tests
+  skill.
 - **Left out:** `automations/benny` (Cursor Slack automations), `make-bot-ui` (Cursor Grok Bot
   automations) and external models.
 
@@ -241,6 +242,7 @@ In cloud, your user-level `CLAUDE.md` isn't there: rules come from the request a
 | `scripts/exclude-worktrees` | port-only | adds .claude/worktrees/ to the exclude file once, one plain command a worktree-isolated agent's guard accepts |
 | `scripts/heavy` | port-only | the machine lock: runs one heavy command at a time per machine, released by the kernel when its holder dies |
 | `scripts/wait-report` | port-only | a sub-lead's wait on a worker's report commit, one plain command a worktree-isolated agent's guard accepts |
+| `skills/property-tests/SKILL.md` | port-only | property tests for code that promises a rule and differential tests for behaviour-preserving refactors, each proven able to fail by a planted bug; the kitchen copies it into repos beside no-comments |
 | `skills/savvy-mode/playbooks/hand-off.md` | port-only | the Hand-off playbook: on an explicit request only, pushes the input, starts a cloud lead with `claude --permission-mode auto --cloud` and a fixed brief whose first check ends a bundled session with no GitHub remote, then prints the link and ends, or says why once and stays local |
 | `skills/savvy-mode/references/brief-contract.md` | port-only | the rules every worker brief carries: entry line, no human asks, own-branch pushes, start commit, the machine lock, missing files, leaf workers, the trailered report commit and the nonce trailer a lead finds a cloud report by, a sub-lead's timebox and in-turn wait, the lead's worker worktrees: the exclude line and removal, and every file the lead or a worker writes made by the Write tool at a literal path, never generated in Bash, with briefs kept at a git-excluded path and published with `orch brief publish` |
 | `skills/savvy-mode/scripts/node_modules/commander/` | port-only | commander 14.0.0, the version upstream's bun.lock pins, vendored with its MIT licence so upstream's imports resolve without an install |
