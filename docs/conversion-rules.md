@@ -22,7 +22,7 @@ Every model-facing reference to a sibling skill (bold name, slash name, relative
 
 ```detect
 pattern: \b(?:[Ii]nvoke|[Rr]un) \$\{CLAUDE_PLUGIN_ROOT\}/skills/
-pattern: /(?<![\w:/.~$}\]-]/)(?:poteto-mode|poteto-help|setup-pstack|savvy-mode|savvy-help|setup-jrzstack|architect|arena|automate-me|benchmark-checklist|blast-radius|bro|correct|create-verification-skill|create-formal-verification-skill|figure-it-out|how|in-your-own-words|interrogate|ketchup|ketchup-video|maintain-verification-skill|maintain-formal-verification-skill|make-bot-ui|no-comments|recall|reflect|sharpen|show-me-your-work|statechart|swarm|tdd|teach|technical-writing|typescript-best-practices|unslop|why|deslop|control-ui|control-cli|principle-[a-z-]+)(?![\w-])(?<!\$\{CLAUDE_PLUGIN_ROOT\}/skills/.*/[\w-]+)(?!.*\$\{CLAUDE_PLUGIN_ROOT\}/skills/)
+pattern: /(?<![\w:/.~$}\]-]/)(?:poteto-mode|poteto-help|setup-pstack|savvy-mode|savvy-help|setup-jrzstack|architect|arena|automate-me|benchmark-checklist|blast-radius|bro|correct|create-verification-skill|create-formal-verification-skill|figure-it-out|how|in-your-own-words|interrogate|ketchup|ketchup-video|maintain-verification-skill|maintain-formal-verification-skill|make-bot-ui|no-comments|no-prose|recall|reflect|reframe|sharpen|show-me-your-work|statechart|swarm|tdd|teach|technical-writing|typescript-best-practices|unslop|why|deslop|control-ui|control-cli|principle-[a-z-]+)(?![\w-])(?<!\$\{CLAUDE_PLUGIN_ROOT\}/skills/.*/[\w-]+)(?!.*\$\{CLAUDE_PLUGIN_ROOT\}/skills/)
 before: Use the **arena** skill: invoke ${CLAUDE_PLUGIN_ROOT}/skills/arena/SKILL.md.
 before: [`/poteto-mode`](./skills/poteto-mode/SKILL.md) and the agents route through the same wrapper.
 before: Run /setup-pstack once, then /principle-fix-root-causes when a bug recurs.
@@ -124,7 +124,7 @@ after: delegate via the **arena** skill instead so the runners surface the alter
 
 ## 6. Cursor tools and paths
 
-`Task` → `Agent` (with `isolation: "worktree"` wherever upstream says a worker gets its own worktree); `is_background` → `run_in_background`; `AskQuestion` → `AskUserQuestion`, within its limits (1 to 4 questions of 2 to 4 options; `allow_multiple` → `multiSelect`); Cursor's `Shell` tool → `Bash`; `environment` dropped in favour of the worker rules. `.cursor/skills/` → `.claude/skills/`, `~/.cursor/skills/` → `~/.claude/skills/`, `~/.cursor/plugins/` → `~/.claude/plugins/`. `reflect` counts `Skill` tool calls as skill loads alongside `Read`s of a `SKILL.md`.
+`Task` → `Agent` (with `isolation: "worktree"` wherever upstream says a worker gets its own worktree); `is_background` → `run_in_background`; `AskQuestion` → `AskUserQuestion`, within its limits (1 to 4 questions of 2 to 4 options; `allow_multiple` → `multiSelect`); Cursor's `Shell` tool → `Bash`; `environment` dropped in favour of the worker rules. `.cursor/skills/` → `.claude/skills/`, `~/.cursor/skills/` → `~/.claude/skills/`, `.cursor/rules/` → `.claude/rules/` (Claude Code's rule files, `.md` with optional `paths:` frontmatter), `~/.cursor/plugins/` → `~/.claude/plugins/`. `reflect` counts `Skill` tool calls as skill loads alongside `Read`s of a `SKILL.md`.
 
 ```detect
 pattern: \bTask tool\b
@@ -143,6 +143,7 @@ before: Prefer AskQuestion over free text.
 before: is_background: true
 before: Spawn all N workers in one message with `environment: "cloud"` and `run_in_background: true`.
 before: It writes `.cursor/skills/verify-<app>/`, agent-facing instructions.
+before: List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs.
 before: Shape: one or two questions with 4-6 options each, `allow_multiple: true` for category questions.
 before: - Tool calls (Shell, Grep, MCP, etc.) that match a skill's documented commands
 after: Launch all reviewers in a single message using the Agent tool.
@@ -152,6 +153,7 @@ after: Prefer AskUserQuestion over free text.
 after: run_in_background: true
 after: Spawn all N workers in one message with `run_in_background: true`.
 after: It writes `.claude/skills/verify-<app>/`, agent-facing instructions.
+after: List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.claude/rules/**`, `.claude/skills/**`, and architecture or spec docs.
 after: Shape: one or two questions with 2-4 options each (the tool's limit), `multiSelect: true` for category questions.
 after: - Tool calls (Bash, Grep, MCP, etc.) that match a skill's documented commands
 ```
