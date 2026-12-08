@@ -1,7 +1,7 @@
 # jrzstack
 
 <!-- BEGIN generated from upstream/snapshot.json — do not edit by hand -->
-**Tracks upstream pstack v0.15.43** (`cursor/plugins@e1cc031`).
+**Tracks upstream pstack v0.15.51** (`cursor/plugins@ecaecf2`).
 <!-- END generated -->
 pstack is © Lauren Tan, MIT; this port is MIT too (see [License and credit](#license-and-credit)).
 
